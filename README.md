@@ -162,9 +162,9 @@ img {
 
 ## <span style="color:#466f00;">Description:</span>
 
-`Parakeet-tdt-0.6b-v2` is a 600-million-parameter automatic speech recognition (ASR) model designed for high-quality English transcription, featuring support for punctuation, capitalization, and accurate timestamp prediction. Try Demo here: https://huggingface.co/spaces/nvidia/parakeet-tdt-0.6b-v2 
+`parakeet-tdt-0.6b-v2` is a 600-million-parameter automatic speech recognition (ASR) model designed for high-quality English transcription, featuring support for punctuation, capitalization, and accurate timestamp prediction. Try Demo here: https://huggingface.co/spaces/nvidia/parakeet-tdt-0.6b-v2 
 
-This XL variant of the FastConformer [1] architecture integrates the TDT [2] decoder and is trained with full attention, enabling efficient transcription of audio segments up to 24 minutes in a single pass. The model achieves an RTFx of 2940 on the HF-Open-ASR leaderboard with a batch size of 128. Note: *RTFx Performance may vary depending on dataset audio duration and batch size.*  
+This XL variant of the FastConformer [1] architecture integrates the TDT [2] decoder and is trained with full attention, enabling efficient transcription of audio segments up to 24 minutes in a single pass. The model achieves an RTFx of 3380 on the HF-Open-ASR leaderboard with a batch size of 128. Note: *RTFx Performance may vary depending on dataset audio duration and batch size.*  
 
 **Key Features**
 - Accurate word-level timestamp predictions  
@@ -223,7 +223,7 @@ Our AI models are designed and/or optimized to run on NVIDIA GPU-accelerated sys
 
 To train, fine-tune or play with the model you will need to install [NVIDIA NeMo](https://github.com/NVIDIA/NeMo). We recommend you install it after you've installed latest PyTorch version.
 ```bash
-pip install -U nemo_toolkit['asr']
+pip install -U nemo_toolkit["asr"]
 ``` 
 The model is available for use in the NeMo toolkit [3], and can be used as a pre-trained checkpoint for inference or for fine-tuning on another dataset.
 
@@ -290,8 +290,8 @@ Current version: parakeet-tdt-0.6b-v2. Previous versions can be [accessed](https
 
 This model was trained using the NeMo toolkit [3], following the strategies below:
 
-- Initialized from a wav2vec SSL checkpoint pretrained on the LibriLight dataset[7].  
-- Trained for 150,000 steps on 128 A100 GPUs. 
+- Initialized from a FastConformer SSL checkpoint that was pretrained with a wav2vec method on the LibriLight dataset[7].  
+- Trained for 150,000 steps on 64 A100 GPUs. 
 - Dataset corpora were balanced using a temperature sampling value of 0.5.  
 - Stage 2 fine-tuning was performed for 2,500 steps on 4 A100 GPUs using approximately 500 hours of high-quality, human-transcribed data of NeMo ASR Set 3.0.  
 
@@ -300,7 +300,7 @@ Training was conducted using this [example script](https://github.com/NVIDIA/NeM
 The tokenizer was constructed from the training set transcripts using this [script](https://github.com/NVIDIA/NeMo/blob/main/scripts/tokenizers/process_asr_text_tokenizer.py).
 
 ### <span style="color:#466f00;">Training Dataset</span>
-The model was trained on the Granary dataset, consisting of approximately 120,000 hours of English speech data:
+The model was trained on the Granary dataset[8], consisting of approximately 120,000 hours of English speech data:
 
 - 10,000 hours from human-transcribed NeMo ASR Set 3.0, including:
   - LibriSpeech (960 hours)
@@ -318,7 +318,7 @@ The model was trained on the Granary dataset, consisting of approximately 120,00
   - YODAS dataset [5]
   - Librilight [7]
 
-All transcriptions preserve punctuation and capitalization. The Granary dataset will be made publicly available after presentation at Interspeech 2025.
+All transcriptions preserve punctuation and capitalization. The Granary dataset[8] will be made publicly available after presentation at Interspeech 2025.
 
 **Data Collection Method by dataset**
 
@@ -397,6 +397,8 @@ These WER scores were obtained using greedy decoding without an external languag
 [6] [HuggingFace ASR Leaderboard](https://huggingface.co/spaces/hf-audio/open_asr_leaderboard)
 
 [7] [MOSEL: 950,000 Hours of Speech Data for Open-Source Speech Foundation Model Training on EU Languages](https://arxiv.org/abs/2410.01036) 
+
+[8] [Granary: Speech Recognition and Translation Dataset in 25 European Languages](https://arxiv.org/pdf/2505.13404)
 
 ## <span style="color:#466f00;">Inference:</span>
 
