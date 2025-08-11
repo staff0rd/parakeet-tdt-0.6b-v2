@@ -141,7 +141,7 @@ metrics:
 - wer
 ---
 
-# ** 🦜 Parakeet TDT 0.6B V2 (En)**
+# **🦜 Parakeet TDT 0.6B V2 (En)**
 
 <style>
 img {
